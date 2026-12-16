@@ -48,7 +48,7 @@ pipeline {
 
     post {
         success {
-            echo 'Order Service CI Automation SUCCESS!'
+            echo 'Order Service Automatic Trigger SUCCESS!'
         }
 
         failure {
@@ -60,3 +60,4 @@ pipeline {
         }
     }
 }
+
