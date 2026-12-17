@@ -44,11 +44,25 @@ pipeline {
                 bat 'mvnw.cmd package -DskipTests'
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                echo 'Membuat Docker Image Order Service'
+                bat 'docker build -t abl-cicd/order-service:latest .'
+            }
+        }
+
+        stage('Docker Image Verification') {
+            steps {
+                echo 'Memeriksa Docker Image Order Service'
+                bat 'docker image inspect abl-cicd/order-service:latest --format "{{.Id}}"'
+            }
+        }
     }
 
     post {
         success {
-            echo 'Order Service Automatic Trigger SUCCESS!'
+            echo 'Order Service CI and Docker Build SUCCESS!'
         }
 
         failure {
@@ -60,4 +74,3 @@ pipeline {
         }
     }
 }
-
